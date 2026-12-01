@@ -1,0 +1,59 @@
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: tesla-t4-flavor
+spec:
+  nodeLabels:
+    accelerator: nvidia-tesla-t4
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: prod-serving-cq
+spec:
+  namespaceSelector: {}
+  cohort: logix-t4-cohort
+  preemption:
+    reclaimWithinCohort: Any
+    withinClusterQueue: LowerPriority
+  resourceGroups:
+    - coveredResources: ["nvidia.com/gpu", "cpu", "memory"]
+      flavors:
+        - name: tesla-t4-flavor
+          resources:
+            - name: nvidia.com/gpu
+              nominalQuota: 5
+            - name: cpu
+              nominalQuota: "20"
+            - name: memory
+              nominalQuota: "64Gi"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: ml-training-cq
+spec:
+  namespaceSelector: {}
+  cohort: logix-t4-cohort
+  resourceGroups:
+    - coveredResources: ["nvidia.com/gpu", "cpu", "memory"]
+      flavors:
+        - name: tesla-t4-flavor
+          resources:
+            - name: nvidia.com/gpu
+              nominalQuota: 0
+              borrowingLimit: 3
+            - name: cpu
+              nominalQuota: "8"
+              borrowingLimit: "12"
+            - name: memory
+              nominalQuota: "32Gi"
+              borrowingLimit: "32Gi"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: prod-serving-lq
+  namespace: logix-sorting
+spec:
+  clusterQueue: prod-serving-cq

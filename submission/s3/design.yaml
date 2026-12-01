@@ -1,0 +1,83 @@
+# Section 3 · machine-readable half of the design (checked by lab/s3/check.py).
+# Full reasoning, architecture diagram, and trade-off analysis are in submission/s3/DESIGN.md.
+
+app:
+  name: "LogiX-VN Parcel Vision Sorting Platform (100x Scale)"
+  one_line: "Real-time parcel image classification (ResNet-18) across 100 conveyor sorting lanes in 5 regional hubs to trigger pneumatic diverter arms within 200 ms."
+
+load:
+  peak_rps: 10000
+  peak_to_avg: 4.0
+  slo_p95_ms: 200
+  assumption_why: "100x scale of a single 100 img/s sorting lane = 100 lanes across 5 hubs = 10,000 img/s at flash-sale peak (18:00-22:00); daily average is 2,500 img/s (4x peak-to-avg). Conveyor speed 2 m/s with 0.4 m camera-to-diverter distance enforces a hard 200 ms end-to-end p95 SLO."
+
+tiers:
+  - name: "api-gateway-preprocess"
+    kind: "Deployment"
+    bound: "cpu"
+    load_share: 1.0
+    per_replica_rps: 1200
+    target_util: 0.7
+    replicas_peak: 12
+    replicas_min: 3
+    latency_s: 0.015
+    in_flight: 150.0
+    cold_start_s: 8.0
+    scale_signal: "concurrency"
+    gpu: {type: none, per_replica: 0, sharing: none}
+
+  - name: "gpu-resnet18-infer"
+    kind: "Deployment"
+    bound: "gpu"
+    load_share: 1.0
+    per_replica_rps: 3000
+    target_util: 0.7
+    replicas_peak: 5
+    replicas_min: 2
+    latency_s: 0.012
+    in_flight: 120.0
+    cold_start_s: 25.0
+    scale_signal: "queue_depth"
+    gpu: {type: "Tesla T4", per_replica: 1, sharing: "dedicated"}
+
+  - name: "routing-plc-sink"
+    kind: "Deployment"
+    bound: "io"
+    load_share: 1.0
+    per_replica_rps: 2500
+    target_util: 0.7
+    replicas_peak: 6
+    replicas_min: 2
+    latency_s: 0.020
+    in_flight: 200.0
+    cold_start_s: 5.0
+    scale_signal: "queue_depth"
+    gpu: {type: none, per_replica: 0, sharing: none}
+
+evidence:
+  from_s1:
+    X_gpu_img_s: 3590.5051303596347
+    T_cold_s: 0.3009759650003616
+  from_s2:
+    queue_policy_p95_wait_s: 1
+    cpu_policy_p95_wait_s: 124
+
+cost:
+  gpu_hour_usd: 0.55
+  gpu_hours_per_day_min: 48
+  gpu_hours_per_day_peak: 120
+  usd_per_1k_requests: 0.00023
+
+failure_modes:
+  - what: "Flash-sale ramp burst (18:00) hits during 25 s GPU pod cold start, building queue backlog above 200 ms SLO."
+    detect: "Prometheus alert on queue_wait_p95_ms > 50 ms or pending_batches_per_ready_gpu > 4."
+    respond: "Pre-scale to 5 replicas via KEDA cron schedule 5 min before known flash-sale windows; shed low-priority audit frames and activate fallback barcode-only routing if queue_wait > 120 ms."
+  - what: "Hot-depot shard skew (e.g., HCM hub generates >40% traffic) overloads a single gateway/routing partition."
+    detect: "Per-partition request rate imbalance ratio > 1.25x or single-pod p95 latency > 2x fleet median."
+    respond: "Shard strictly on full parcel_id via deterministic blake2b hash (validated in S2 at 1.031x imbalance) rather than depot_id; enable least-outstanding-requests load balancing."
+  - what: "GPU thermal throttling or silent CUDA OOM / degraded kernel throughput on one T4 replica."
+    detect: "DCGM gpu_temp > 82C, per-replica infer_p95_ms > 25 ms (3.7x S1 baseline 6.72 ms), or /readyz health check failure."
+    respond: "Kubernetes readinessProbe removes the degraded pod from Service endpoints within 6 s; traffic drains to healthy replicas using 30% utilization headroom while a replacement pod boots."
+  - what: "Downstream PLC / Kafka sink latency spike (>100 ms) stalls IO workers and backpressures GPU inference."
+    detect: "routing-plc-sink p95_io_ms > 50 ms and queue_depth > 200 (CPU remains low due to IO-bound nature)."
+    respond: "KEDA scales routing-plc-sink on queue_depth (never CPU); circuit breaker decouples non-critical audit DB writes to async dead-letter topic so physical diverter commands stay within 200 ms."

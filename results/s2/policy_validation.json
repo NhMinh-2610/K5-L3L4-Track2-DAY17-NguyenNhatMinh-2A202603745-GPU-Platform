@@ -1,0 +1,665 @@
+{
+  "policy_sha256": "07f2d87fb8070694399c7a58ebf7512f6c1804eb027516229a639cfdbfbe5ee2",
+  "public": [
+    {
+      "seed": 11,
+      "cold_s": 10,
+      "queue_cost": 731.6,
+      "cpu_cost": 33202.200000000004,
+      "reference_cost": 886.6,
+      "ratio_to_reference": 0.8251748251748252,
+      "queue_p95_wait_s": 3
+    },
+    {
+      "seed": 11,
+      "cold_s": 40,
+      "queue_cost": 8076.200000000001,
+      "cpu_cost": 33202.200000000004,
+      "reference_cost": 9108.2,
+      "ratio_to_reference": 0.8866955051492063,
+      "queue_p95_wait_s": 26
+    },
+    {
+      "seed": 12,
+      "cold_s": 10,
+      "queue_cost": 1019.8,
+      "cpu_cost": 36410.8,
+      "reference_cost": 1223.6,
+      "ratio_to_reference": 0.8334423014056882,
+      "queue_p95_wait_s": 5
+    },
+    {
+      "seed": 12,
+      "cold_s": 40,
+      "queue_cost": 8747.400000000001,
+      "cpu_cost": 36410.8,
+      "reference_cost": 9578.2,
+      "ratio_to_reference": 0.9132613643482075,
+      "queue_p95_wait_s": 29
+    },
+    {
+      "seed": 13,
+      "cold_s": 10,
+      "queue_cost": 565.4,
+      "cpu_cost": 19536.8,
+      "reference_cost": 776.8,
+      "ratio_to_reference": 0.7278578784757982,
+      "queue_p95_wait_s": 2
+    },
+    {
+      "seed": 13,
+      "cold_s": 40,
+      "queue_cost": 5777.6,
+      "cpu_cost": 19536.8,
+      "reference_cost": 6558.6,
+      "ratio_to_reference": 0.8809197084743695,
+      "queue_p95_wait_s": 26
+    }
+  ],
+  "additional_scenarios": [
+    {
+      "seed": 101,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 600.0,
+      "cpu_cost": 35726.200000000004,
+      "ratio_to_cpu": 0.01679439738903102,
+      "queue_p95_wait_s": 1,
+      "served": 2048,
+      "cpu_served": 2048
+    },
+    {
+      "seed": 101,
+      "cold_s": 10.0,
+      "queue_cost": 1117.4,
+      "cpu_cost": 35726.200000000004,
+      "ratio_to_cpu": 0.03127676607083877,
+      "queue_p95_wait_s": 5,
+      "served": 2048,
+      "cpu_served": 2048
+    },
+    {
+      "seed": 101,
+      "cold_s": 40.0,
+      "queue_cost": 8601.2,
+      "cpu_cost": 35726.200000000004,
+      "ratio_to_cpu": 0.24075328470422266,
+      "queue_p95_wait_s": 29,
+      "served": 2048,
+      "cpu_served": 2048
+    },
+    {
+      "seed": 102,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 460.0,
+      "cpu_cost": 17549.0,
+      "ratio_to_cpu": 0.02621231979030144,
+      "queue_p95_wait_s": 1,
+      "served": 1562,
+      "cpu_served": 1562
+    },
+    {
+      "seed": 102,
+      "cold_s": 10.0,
+      "queue_cost": 684.6,
+      "cpu_cost": 17549.0,
+      "ratio_to_cpu": 0.039010769844435585,
+      "queue_p95_wait_s": 5,
+      "served": 1562,
+      "cpu_served": 1562
+    },
+    {
+      "seed": 102,
+      "cold_s": 40.0,
+      "queue_cost": 6043.0,
+      "cpu_cost": 17549.0,
+      "ratio_to_cpu": 0.3443501054191122,
+      "queue_p95_wait_s": 27,
+      "served": 1562,
+      "cpu_served": 1562
+    },
+    {
+      "seed": 103,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 620.0,
+      "cpu_cost": 37958.200000000004,
+      "ratio_to_cpu": 0.016333756605950756,
+      "queue_p95_wait_s": 1,
+      "served": 2127,
+      "cpu_served": 2127
+    },
+    {
+      "seed": 103,
+      "cold_s": 10.0,
+      "queue_cost": 723.0,
+      "cpu_cost": 37958.200000000004,
+      "ratio_to_cpu": 0.01904726778403612,
+      "queue_p95_wait_s": 2,
+      "served": 2127,
+      "cpu_served": 2127
+    },
+    {
+      "seed": 103,
+      "cold_s": 40.0,
+      "queue_cost": 8042.6,
+      "cpu_cost": 37958.200000000004,
+      "ratio_to_cpu": 0.21188043690164443,
+      "queue_p95_wait_s": 25,
+      "served": 2127,
+      "cpu_served": 2127
+    },
+    {
+      "seed": 104,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 675.0,
+      "cpu_cost": 56361.4,
+      "ratio_to_cpu": 0.011976281639561827,
+      "queue_p95_wait_s": 1,
+      "served": 2472,
+      "cpu_served": 2472
+    },
+    {
+      "seed": 104,
+      "cold_s": 10.0,
+      "queue_cost": 1494.8,
+      "cpu_cost": 56361.4,
+      "ratio_to_cpu": 0.02652169747380299,
+      "queue_p95_wait_s": 5,
+      "served": 2472,
+      "cpu_served": 2472
+    },
+    {
+      "seed": 104,
+      "cold_s": 40.0,
+      "queue_cost": 10750.6,
+      "cpu_cost": 56361.4,
+      "ratio_to_cpu": 0.19074401984336797,
+      "queue_p95_wait_s": 32,
+      "served": 2472,
+      "cpu_served": 2472
+    },
+    {
+      "seed": 105,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 760.0,
+      "cpu_cost": 46755.200000000004,
+      "ratio_to_cpu": 0.01625487646293888,
+      "queue_p95_wait_s": 2,
+      "served": 2309,
+      "cpu_served": 2309
+    },
+    {
+      "seed": 105,
+      "cold_s": 10.0,
+      "queue_cost": 780.4,
+      "cpu_cost": 46755.200000000004,
+      "ratio_to_cpu": 0.016691191567996713,
+      "queue_p95_wait_s": 3,
+      "served": 2309,
+      "cpu_served": 2309
+    },
+    {
+      "seed": 105,
+      "cold_s": 40.0,
+      "queue_cost": 9617.4,
+      "cpu_cost": 46755.200000000004,
+      "ratio_to_cpu": 0.20569690644035313,
+      "queue_p95_wait_s": 28,
+      "served": 2309,
+      "cpu_served": 2309
+    },
+    {
+      "seed": 106,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 570.0,
+      "cpu_cost": 33351.6,
+      "ratio_to_cpu": 0.017090634332385852,
+      "queue_p95_wait_s": 1,
+      "served": 2019,
+      "cpu_served": 2019
+    },
+    {
+      "seed": 106,
+      "cold_s": 10.0,
+      "queue_cost": 630.8,
+      "cpu_cost": 33351.6,
+      "ratio_to_cpu": 0.018913635327840343,
+      "queue_p95_wait_s": 2,
+      "served": 2019,
+      "cpu_served": 2019
+    },
+    {
+      "seed": 106,
+      "cold_s": 40.0,
+      "queue_cost": 7691.200000000001,
+      "cpu_cost": 33351.6,
+      "ratio_to_cpu": 0.23060962592499312,
+      "queue_p95_wait_s": 25,
+      "served": 2019,
+      "cpu_served": 2019
+    },
+    {
+      "seed": 107,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 450.0,
+      "cpu_cost": 19894.2,
+      "ratio_to_cpu": 0.022619657990771178,
+      "queue_p95_wait_s": 1,
+      "served": 1648,
+      "cpu_served": 1648
+    },
+    {
+      "seed": 107,
+      "cold_s": 10.0,
+      "queue_cost": 678.4,
+      "cpu_cost": 19894.2,
+      "ratio_to_cpu": 0.034100391068753705,
+      "queue_p95_wait_s": 3,
+      "served": 1648,
+      "cpu_served": 1648
+    },
+    {
+      "seed": 107,
+      "cold_s": 40.0,
+      "queue_cost": 6019.8,
+      "cpu_cost": 19894.2,
+      "ratio_to_cpu": 0.302590704828543,
+      "queue_p95_wait_s": 25,
+      "served": 1648,
+      "cpu_served": 1648
+    },
+    {
+      "seed": 108,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 540.0,
+      "cpu_cost": 25273.2,
+      "ratio_to_cpu": 0.021366506813541616,
+      "queue_p95_wait_s": 1,
+      "served": 1770,
+      "cpu_served": 1770
+    },
+    {
+      "seed": 108,
+      "cold_s": 10.0,
+      "queue_cost": 838.8,
+      "cpu_cost": 25273.2,
+      "ratio_to_cpu": 0.03318930725036798,
+      "queue_p95_wait_s": 4,
+      "served": 1770,
+      "cpu_served": 1770
+    },
+    {
+      "seed": 108,
+      "cold_s": 40.0,
+      "queue_cost": 6815.6,
+      "cpu_cost": 25273.2,
+      "ratio_to_cpu": 0.26967697007106345,
+      "queue_p95_wait_s": 28,
+      "served": 1770,
+      "cpu_served": 1770
+    },
+    {
+      "seed": 109,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 510.0,
+      "cpu_cost": 25080.2,
+      "ratio_to_cpu": 0.020334766070446007,
+      "queue_p95_wait_s": 1,
+      "served": 1773,
+      "cpu_served": 1773
+    },
+    {
+      "seed": 109,
+      "cold_s": 10.0,
+      "queue_cost": 676.4,
+      "cpu_cost": 25080.2,
+      "ratio_to_cpu": 0.026969481902058196,
+      "queue_p95_wait_s": 4,
+      "served": 1773,
+      "cpu_served": 1773
+    },
+    {
+      "seed": 109,
+      "cold_s": 40.0,
+      "queue_cost": 7110.400000000001,
+      "cpu_cost": 25080.2,
+      "ratio_to_cpu": 0.2835065111123516,
+      "queue_p95_wait_s": 28,
+      "served": 1773,
+      "cpu_served": 1773
+    },
+    {
+      "seed": 110,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 650.0,
+      "cpu_cost": 46275.8,
+      "ratio_to_cpu": 0.014046218541872857,
+      "queue_p95_wait_s": 1,
+      "served": 2298,
+      "cpu_served": 2298
+    },
+    {
+      "seed": 110,
+      "cold_s": 10.0,
+      "queue_cost": 1102.0,
+      "cpu_cost": 46275.8,
+      "ratio_to_cpu": 0.023813742820221365,
+      "queue_p95_wait_s": 4,
+      "served": 2298,
+      "cpu_served": 2298
+    },
+    {
+      "seed": 110,
+      "cold_s": 40.0,
+      "queue_cost": 9058.6,
+      "cpu_cost": 46275.8,
+      "ratio_to_cpu": 0.19575242351293765,
+      "queue_p95_wait_s": 26,
+      "served": 2298,
+      "cpu_served": 2298
+    },
+    {
+      "seed": 111,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 735.0,
+      "cpu_cost": 52646.200000000004,
+      "ratio_to_cpu": 0.013961121600419402,
+      "queue_p95_wait_s": 1,
+      "served": 2415,
+      "cpu_served": 2415
+    },
+    {
+      "seed": 111,
+      "cold_s": 10.0,
+      "queue_cost": 1069.6,
+      "cpu_cost": 52646.200000000004,
+      "ratio_to_cpu": 0.020316756005181756,
+      "queue_p95_wait_s": 3,
+      "served": 2415,
+      "cpu_served": 2415
+    },
+    {
+      "seed": 111,
+      "cold_s": 40.0,
+      "queue_cost": 10243.6,
+      "cpu_cost": 52646.200000000004,
+      "ratio_to_cpu": 0.19457434724633496,
+      "queue_p95_wait_s": 29,
+      "served": 2415,
+      "cpu_served": 2415
+    },
+    {
+      "seed": 112,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 600.0,
+      "cpu_cost": 36483.6,
+      "ratio_to_cpu": 0.016445745485642864,
+      "queue_p95_wait_s": 0,
+      "served": 2075,
+      "cpu_served": 2075
+    },
+    {
+      "seed": 112,
+      "cold_s": 10.0,
+      "queue_cost": 765.2,
+      "cpu_cost": 36483.6,
+      "ratio_to_cpu": 0.020973807409356535,
+      "queue_p95_wait_s": 2,
+      "served": 2075,
+      "cpu_served": 2075
+    },
+    {
+      "seed": 112,
+      "cold_s": 40.0,
+      "queue_cost": 8318.6,
+      "cpu_cost": 36483.6,
+      "ratio_to_cpu": 0.22800929732811456,
+      "queue_p95_wait_s": 26,
+      "served": 2075,
+      "cpu_served": 2075
+    },
+    {
+      "seed": 113,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 465.0,
+      "cpu_cost": 14884.6,
+      "ratio_to_cpu": 0.03124034236727893,
+      "queue_p95_wait_s": 1,
+      "served": 1458,
+      "cpu_served": 1458
+    },
+    {
+      "seed": 113,
+      "cold_s": 10.0,
+      "queue_cost": 572.4,
+      "cpu_cost": 14884.6,
+      "ratio_to_cpu": 0.038455853701140776,
+      "queue_p95_wait_s": 2,
+      "served": 1458,
+      "cpu_served": 1458
+    },
+    {
+      "seed": 113,
+      "cold_s": 40.0,
+      "queue_cost": 4996.6,
+      "cpu_cost": 14884.6,
+      "ratio_to_cpu": 0.3356892358545074,
+      "queue_p95_wait_s": 26,
+      "served": 1458,
+      "cpu_served": 1458
+    },
+    {
+      "seed": 114,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 510.0,
+      "cpu_cost": 28393.4,
+      "ratio_to_cpu": 0.01796192072805652,
+      "queue_p95_wait_s": 1,
+      "served": 1869,
+      "cpu_served": 1869
+    },
+    {
+      "seed": 114,
+      "cold_s": 10.0,
+      "queue_cost": 699.4,
+      "cpu_cost": 28393.4,
+      "ratio_to_cpu": 0.024632485014122997,
+      "queue_p95_wait_s": 3,
+      "served": 1869,
+      "cpu_served": 1869
+    },
+    {
+      "seed": 114,
+      "cold_s": 40.0,
+      "queue_cost": 7243.200000000001,
+      "cpu_cost": 28393.4,
+      "ratio_to_cpu": 0.2551015376812921,
+      "queue_p95_wait_s": 29,
+      "served": 1869,
+      "cpu_served": 1869
+    },
+    {
+      "seed": 115,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 645.0,
+      "cpu_cost": 48102.4,
+      "ratio_to_cpu": 0.013408894358701436,
+      "queue_p95_wait_s": 1,
+      "served": 2325,
+      "cpu_served": 2325
+    },
+    {
+      "seed": 115,
+      "cold_s": 10.0,
+      "queue_cost": 1119.4,
+      "cpu_cost": 48102.4,
+      "ratio_to_cpu": 0.023271188131985098,
+      "queue_p95_wait_s": 4,
+      "served": 2325,
+      "cpu_served": 2325
+    },
+    {
+      "seed": 115,
+      "cold_s": 40.0,
+      "queue_cost": 9634.0,
+      "cpu_cost": 48102.4,
+      "ratio_to_cpu": 0.20028106705694518,
+      "queue_p95_wait_s": 28,
+      "served": 2325,
+      "cpu_served": 2325
+    },
+    {
+      "seed": 116,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 600.0,
+      "cpu_cost": 42081.200000000004,
+      "ratio_to_cpu": 0.014258148531885971,
+      "queue_p95_wait_s": 1,
+      "served": 2200,
+      "cpu_served": 2200
+    },
+    {
+      "seed": 116,
+      "cold_s": 10.0,
+      "queue_cost": 821.6,
+      "cpu_cost": 42081.200000000004,
+      "ratio_to_cpu": 0.01952415805632919,
+      "queue_p95_wait_s": 3,
+      "served": 2200,
+      "cpu_served": 2200
+    },
+    {
+      "seed": 116,
+      "cold_s": 40.0,
+      "queue_cost": 8901.2,
+      "cpu_cost": 42081.200000000004,
+      "ratio_to_cpu": 0.2115243861867057,
+      "queue_p95_wait_s": 28,
+      "served": 2200,
+      "cpu_served": 2200
+    },
+    {
+      "seed": 117,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 490.0,
+      "cpu_cost": 25294.600000000002,
+      "ratio_to_cpu": 0.019371723608991642,
+      "queue_p95_wait_s": 1,
+      "served": 1788,
+      "cpu_served": 1788
+    },
+    {
+      "seed": 117,
+      "cold_s": 10.0,
+      "queue_cost": 793.8,
+      "cpu_cost": 25294.600000000002,
+      "ratio_to_cpu": 0.03138219224656646,
+      "queue_p95_wait_s": 3,
+      "served": 1788,
+      "cpu_served": 1788
+    },
+    {
+      "seed": 117,
+      "cold_s": 40.0,
+      "queue_cost": 6963.6,
+      "cpu_cost": 25294.600000000002,
+      "ratio_to_cpu": 0.2752998663746412,
+      "queue_p95_wait_s": 29,
+      "served": 1788,
+      "cpu_served": 1788
+    },
+    {
+      "seed": 118,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 650.0,
+      "cpu_cost": 43661.4,
+      "ratio_to_cpu": 0.014887291749691948,
+      "queue_p95_wait_s": 1,
+      "served": 2228,
+      "cpu_served": 2228
+    },
+    {
+      "seed": 118,
+      "cold_s": 10.0,
+      "queue_cost": 1239.4,
+      "cpu_cost": 43661.4,
+      "ratio_to_cpu": 0.02838662983779723,
+      "queue_p95_wait_s": 6,
+      "served": 2228,
+      "cpu_served": 2228
+    },
+    {
+      "seed": 118,
+      "cold_s": 40.0,
+      "queue_cost": 9623.6,
+      "cpu_cost": 43661.4,
+      "ratio_to_cpu": 0.22041437058820834,
+      "queue_p95_wait_s": 30,
+      "served": 2228,
+      "cpu_served": 2228
+    },
+    {
+      "seed": 119,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 650.0,
+      "cpu_cost": 49441.0,
+      "ratio_to_cpu": 0.013146983272992052,
+      "queue_p95_wait_s": 1,
+      "served": 2360,
+      "cpu_served": 2360
+    },
+    {
+      "seed": 119,
+      "cold_s": 10.0,
+      "queue_cost": 1107.4,
+      "cpu_cost": 49441.0,
+      "ratio_to_cpu": 0.022398414271556,
+      "queue_p95_wait_s": 4,
+      "served": 2360,
+      "cpu_served": 2360
+    },
+    {
+      "seed": 119,
+      "cold_s": 40.0,
+      "queue_cost": 9548.6,
+      "cpu_cost": 49441.0,
+      "ratio_to_cpu": 0.19313120689306446,
+      "queue_p95_wait_s": 28,
+      "served": 2360,
+      "cpu_served": 2360
+    },
+    {
+      "seed": 120,
+      "cold_s": 0.3009759650003616,
+      "queue_cost": 590.0,
+      "cpu_cost": 33587.200000000004,
+      "ratio_to_cpu": 0.01756621570121951,
+      "queue_p95_wait_s": 1,
+      "served": 2000,
+      "cpu_served": 2000
+    },
+    {
+      "seed": 120,
+      "cold_s": 10.0,
+      "queue_cost": 936.4,
+      "cpu_cost": 33587.200000000004,
+      "ratio_to_cpu": 0.027879668445121946,
+      "queue_p95_wait_s": 4,
+      "served": 2000,
+      "cpu_served": 2000
+    },
+    {
+      "seed": 120,
+      "cold_s": 40.0,
+      "queue_cost": 8460.2,
+      "cpu_cost": 33587.200000000004,
+      "ratio_to_cpu": 0.2518876238567073,
+      "queue_p95_wait_s": 29,
+      "served": 2000,
+      "cpu_served": 2000
+    }
+  ],
+  "additional_count": 60,
+  "additional_mean_cost_ratio_to_cpu": 0.09539178558493837,
+  "additional_queue_cheaper_count": 60,
+  "additional_all_tasks_served": true
+}

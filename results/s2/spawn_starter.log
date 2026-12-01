@@ -1,0 +1,28 @@
+pid 19696 starting a pool
+pid 29896 starting a pool
+pid 34524 starting a pool
+
+tps://docs.python.org/3/library/multiprocessing.html
+        
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\nnhat\Downloads\lab17-kaggle\K5-L3L4-Track2-DAY17-NguyenNhatMinh-2A202603745-GPU-Platform\lab\s2\demo_spawn.py", line 19, in <module>
+    print(list(pool.map(square, range(8))))
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nnhat\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\process.py", line 617, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\nnhat\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\nnhat\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nnhat\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nnhat\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+

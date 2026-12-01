@@ -1,0 +1,19 @@
+# AI-assisted estimates, recorded BEFORE any S2 matrix measurement.
+# Review and disclosure are retained in FINDINGS and the individual report.
+n_workers: 8
+n_workers_reason: "check local suggested 8; use one fixed worker count for all nine predictions."
+w1_route_cost:
+  threads: 0.9
+  processes: 3.0
+  async: 1.0
+  why: "Pure Python holds the GIL; processes can use several cores, but spawn and only 16 tasks limit scaling."
+w2_checksum:
+  threads: 3.0
+  processes: 2.5
+  async: 1.0
+  why: "Large hashlib updates release the GIL; threads share the input block while processes pay startup and memory overhead."
+w3_remote_call:
+  threads: 6.0
+  processes: 2.5
+  async: 6.5
+  why: "Socket latency can overlap; eight concurrent requests help, while process startup limits the short IO benchmark."
